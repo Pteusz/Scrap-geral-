@@ -393,6 +393,13 @@ private function render_html_featured($items, $renderer_available) {
         $challenges = $item['challenges'] ?? [];
         $challenges_json = htmlspecialchars(json_encode($challenges), ENT_QUOTES, 'UTF-8');
         $expires_in      = trim((string)($item['expires_in'] ?? ''));
+        if ( $expires_in ) {
+            $expires_in = str_ireplace(
+                ['days',  'day',  'weeks',   'week',   'months', 'month', 'hours', 'hour', 'minutes',  'minute'],
+                ['dias',  'dia',  'semanas', 'semana', 'meses',  'mês',   'horas', 'hora', 'minutos',  'minuto'],
+                $expires_in
+            );
+        }
 
         $face_url = '';
         if ($is_player) {
